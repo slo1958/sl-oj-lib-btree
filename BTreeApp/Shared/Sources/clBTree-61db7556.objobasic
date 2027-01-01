@@ -182,7 +182,7 @@ Public Class clBTree
     End If
     End Sub
     Public Property MinDegree As Integer
-    ## Remove all entries associated with the key
+    ## Remove all entries associated with the key and remove the key
     Public Sub RemoveKey(prmKey As string)
     If Self.Root = Nothing Then Return
 
@@ -378,7 +378,7 @@ Public Class clBTree
     Private Sub internal_append_to_existing(prmExistingEntry As clBTreeNodeEntry, prmPayload As object)
 
     If Self.ImposeSingleValue Then
-      prmExistingEntry.UpdatePayload(prmPayload)
+      prmExistingEntry.UpdateSinglePayload(prmPayload)
       Return
 
     Else
@@ -416,6 +416,7 @@ Public Class clBTree
     Return
 
     End Sub
+    ## Append a value to an existing  key.  Used when UniqueKey mode is on.
     Public Sub AppendValue(prmKey As string, prmPayload As object)
     Var existingEntry As clBTreeNodeEntry = Self.FindEntry(Self.Root, prmKey)
 

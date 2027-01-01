@@ -1,7 +1,0 @@
-Class NewTests Inherits TestCase
-      Sub TestExample()
-    Assert.True(True)
-      End Sub
-    Public Sub test()
-    End Sub
-End Class

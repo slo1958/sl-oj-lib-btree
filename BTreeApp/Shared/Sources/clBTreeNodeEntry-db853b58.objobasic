@@ -63,7 +63,7 @@ Public Class clBTreeNodeEntry
     Return False
 
     End Function
-    Public Sub UpdatePayload(prmPayload As object)
+    Public Sub UpdateSinglePayload(prmPayload As object)
     If Self.mPayload.Count = 0 Then
       Self.mPayload.Append(prmPayload)
 
