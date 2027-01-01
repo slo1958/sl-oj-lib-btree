@@ -262,36 +262,19 @@ Public Class clBTree
       If Self.ImposeUniqueKey Then
         Var errMsg As String = "Unique index violation: Key " + prmkey + " already exists."
         Throw New RuntimeException(errMsg)
-
-      ElseIf Self.ImposeSingleValue Then
-        existingEntry.UpdatePayload(prmPayload)
-
       Else
-        # Append new value to the existing key's bucket
-        existingEntry.AddPayload(prmPayload)
+        Self.internal_append_to_existing(existingEntry, prmPayload)
         Return
       End If
+
     End If
 
 
     # Key does not exist yet: create a new bucket and insert into tree
     Var newEntry As New clBTreeNodeEntry(prmKey, prmPayload)
 
-    Var r As clBTreeNode = Self.Root
+    Self.internal_insert_in_new(newEntry)
 
-
-    # If root is full, tree grows in height
-    If r.KeyCount() = 2 * Self.MinDegree - 1 Then
-      Var s As New clBTreeNode(Self.MinDegree, False)
-      Self.Root = s
-      s.Children.Append(r)
-      Self.SplitChild(s, 0, r)
-      Self.InsertNonFull(s, newEntry)
-
-    Else
-      Self.InsertNonFull(r, newEntry)
-
-    End If
 
     End Sub
     Public Property ImposeUniqueKey As Boolean
@@ -373,4 +356,80 @@ Public Class clBTree
 
     Return temp.HasPayload(prmPayload)
     End Function
+    Private Sub internal_insert_in_new(prmNewEntry As clBTreeNodeEntry)
+
+    Var r As clBTreeNode = Self.Root
+
+    # If root is full, tree grows in height
+    If r.KeyCount() = 2 * Self.MinDegree - 1 Then
+      Var s As New clBTreeNode(Self.MinDegree, False)
+      Self.Root = s
+      s.Children.Append(r)
+      Self.SplitChild(s, 0, r)
+      Self.InsertNonFull(s, prmNewEntry)
+
+    Else
+      Self.InsertNonFull(r, prmNewEntry)
+
+    End If
+
+    return
+    End Sub
+    Private Sub internal_append_to_existing(prmExistingEntry As clBTreeNodeEntry, prmPayload As object)
+
+    If Self.ImposeSingleValue Then
+      prmExistingEntry.UpdatePayload(prmPayload)
+      Return
+
+    Else
+      # Append new value to the existing key's bucket
+      prmExistingEntry.AddPayload(prmPayload)
+      Return
+
+    End If
+
+    End Sub
+    Public Sub Insert(prmKey As string)
+
+    Var existingEntry As clBTreeNodeEntry = Self.FindEntry(Self.Root, prmKey)
+
+    If existingEntry <> Nothing Then
+      If Self.ImposeUniqueKey Then
+        Var errMsg As String = "Unique index violation: Key " + prmkey + " already exists."
+        Throw New RuntimeException(errMsg)
+
+      Else
+        # no value to add to the existing entry
+        Return
+      End If
+
+      #Self.internal_insert_in_existing(existingEntry, prmKey, prmPayload)
+      #Return
+
+    End If
+
+    # Key does not exist yet: create a new bucket and insert into tree
+    Var newEntry As New clBTreeNodeEntry(prmKey)
+
+    Self.internal_insert_in_new(newEntry)
+
+    Return
+
+    End Sub
+    Public Sub AppendValue(prmKey As string, prmPayload As object)
+    Var existingEntry As clBTreeNodeEntry = Self.FindEntry(Self.Root, prmKey)
+
+    If existingEntry = Nothing Then
+      Var errMsg As String = "Invalud key: Key " + prmkey + " does not exists."
+      Throw New RuntimeException(errMsg)
+
+    Else
+      Self.internal_append_to_existing(existingEntry, prmPayload)
+      Return
+
+    End If
+
+    Return
+
+    End Sub
 End Class

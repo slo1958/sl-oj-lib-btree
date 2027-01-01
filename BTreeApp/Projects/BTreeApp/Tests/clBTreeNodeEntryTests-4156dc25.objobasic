@@ -1,0 +1,89 @@
+Class clBTreeNodeEntryTests Inherits TestCase
+    Public Sub test_001()
+
+    Var t As New clBTreeNodeEntry("Alpha")
+
+    t.AddPayload(123)
+
+    t.AddPayload(456)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act = t.AllPayloads()
+
+    exp.Append(123)
+    exp.Append(456)
+
+    assert.equal(exp, act, CurrentMethodName())
+    assert.equal(2, t.CountPayload(), CurrentMethodName())
+
+
+    End Sub
+    Public Sub test_002()
+
+    Var t As New clBTreeNodeEntry("Alpha")
+
+    t.AddPayload(123)
+
+    t.AddPayload(456)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act.Clear()
+    act.Append(t.FirstPayload())
+
+    exp.Append(123)
+
+
+    assert.equal(exp, act, CurrentMethodName())
+    assert.equal(2, t.CountPayload(), CurrentMethodName())
+
+
+    End Sub
+    Public Sub test_003()
+
+    Var t As New clBTreeNodeEntry("Alpha")
+
+    t.AddPayload(123)
+
+    t.AddPayload(456)
+
+    t.RemovePayload(123)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act = t.AllPayloads()
+
+    exp.Append(456)
+
+    assert.equal(exp, act, CurrentMethodName())
+    assert.equal(1, t.CountPayload(), CurrentMethodName())
+
+
+    End Sub
+    Public Sub test_004()
+
+    Var t As New clBTreeNodeEntry("Alpha")
+
+    t.AddPayload(123)
+
+    t.AddPayload(456)
+
+    t.RemovePayload(456)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act = t.AllPayloads()
+
+    exp.Append(123)
+
+    assert.equal(exp, act, CurrentMethodName())
+    assert.equal(1, t.CountPayload(), CurrentMethodName())
+
+
+    End Sub
+End Class

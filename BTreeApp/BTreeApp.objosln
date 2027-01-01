@@ -1,7 +1,7 @@
 {
   "Version": 8,
   "Id": "1e989453-b9f8-4882-b0b8-edc74e2b8ca0",
-  "Name": "BTreeApp",
+  "Name": "lib-btree",
   "LastSavedStudioVersion": "26.12.4",
   "ActiveProject": "BTreeApp",
   "ApplicationProjectId": "b5b2dae3-ea0f-46c2-9445-762e6041eea3",

@@ -73,4 +73,8 @@ Public Class clBTreeNodeEntry
     End If
 
     End Sub
+    Public Constructor(prmKey As string)
+    Self.mKey = prmKey
+
+    End Constructor
 End Class

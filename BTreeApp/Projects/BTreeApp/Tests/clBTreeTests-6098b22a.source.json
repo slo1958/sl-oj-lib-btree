@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clBTreeTests",
+  "Id": "6098b22a-16f0-4e4b-85a5-0a2ab0f35290",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-btree",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clBTreeTests-6098b22a.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

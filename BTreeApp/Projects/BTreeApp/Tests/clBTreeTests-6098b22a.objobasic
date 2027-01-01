@@ -1,0 +1,489 @@
+Class clBTreeTests Inherits TestCase
+    Public Sub test_001()
+
+    Var t As New clBTree()
+
+    t.Insert("Alpha")
+
+    t.AppendValue("alpha", 123)
+
+    t.AppendValue("alpha", 456)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act = t.LookupAll("alpha")
+
+    exp.Append(123)
+    exp.Append(456)
+
+    assert.equal(exp, act, CurrentMethodName())
+
+
+    End Sub
+    Public Sub test_002()
+
+    Var t As New clBTree()
+
+    t.SetSingleValued(True)
+
+    t.Insert("Alpha")
+
+    t.AppendValue("alpha", 123)
+
+    t.AppendValue("alpha", 456)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act = t.LookupAll("alpha")
+
+    exp.Append(456)
+
+    assert.equal(exp, act, CurrentMethodName())
+
+
+    End Sub
+    ## Inserting 30 items
+    Public Sub test_003()
+
+    Var t As New clBTree()
+
+    t.SetSingleValued(True)
+
+    Var vlist() As String = ["alpha", "beta", "gamma"]
+
+    For i As Integer = 0 To 9
+
+      For Each s As String In vlist
+        t.Insert(s + i.ToString())
+
+      Next
+
+    Next
+
+
+    Var act() As String
+    Var exp() As String
+
+    act.Clear()
+    t.Traverse(act)
+
+
+
+    For Each s As String In vlist
+      For i As Integer = 0 To 9
+        exp.Append(s + i.ToString())
+
+      Next
+
+    Next
+
+    assert.equal(exp, act, CurrentMethodName())
+
+
+    End Sub
+    ## Inserting 30 items then removing some
+    Public Sub test_004()
+
+    Var t As New clBTree()
+
+    t.SetSingleValued(True)
+
+    Var vlist() As String = ["alpha", "beta", "gamma"]
+
+    For i As Integer = 0 To 9
+
+      For Each s As String In vlist
+        t.Insert(s + i.ToString())
+
+      Next
+
+    Next
+
+
+    For Each s As String In vlist
+      For i As Integer = 0 To 5
+        t.RemoveKey(s + i.ToString())
+
+      Next
+
+    Next
+
+
+    Var act() As String
+    Var exp() As String
+
+    act.Clear()
+    t.Traverse(act)
+
+
+    For Each s As String In vlist
+      For i As Integer = 6 To 9
+        exp.Append(s + i.ToString())
+
+      Next
+
+    Next
+
+    assert.equal(exp, act, CurrentMethodName())
+
+
+    End Sub
+    ## Implicit multiple Value mode
+    Public Sub test_005()
+
+    Var t As New clBTree()
+
+    Var vlist() As String = ["alpha", "beta", "gamma"]
+
+    For i As Integer = 0 To 9
+
+      For Each s As String In vlist
+        t.Insert(s + i.ToString())
+
+      Next
+
+    Next
+
+
+    t.AppendValue("alpha2", 111)
+    t.AppendValue("alpha2", 222)
+
+    t.AppendValue("beta3", 333)
+    t.AppendValue("beta3", 444)
+    t.AppendValue("beta3", 555)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act.Clear()
+    act = t.LookupAll("alpha2")
+
+    exp.Clear()
+    exp.Append(111)
+    exp.Append(222)
+
+    assert.equal(exp, act, CurrentMethodName())
+
+    act.Clear()
+    act = t.LookupAll("beta3")
+
+    exp.Clear()
+    exp.Append(333)
+    exp.Append(444)
+    exp.Append(555)
+
+
+    assert.equal(exp, act, CurrentMethodName())
+
+
+
+
+
+    End Sub
+    ## Single value mode
+    Public Sub test_006()
+
+    Var t As New clBTree()
+
+    t.SetSingleValued(True)
+
+    Var vlist() As String = ["alpha", "beta", "gamma"]
+
+    For i As Integer = 0 To 9
+
+      For Each s As String In vlist
+        t.Insert(s + i.ToString())
+
+      Next
+
+    Next
+
+
+    t.AppendValue("alpha2", 111)
+    t.AppendValue("alpha2", 222)
+
+    t.AppendValue("beta3", 333)
+    t.AppendValue("beta3", 444)
+    t.AppendValue("beta3", 555)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act.Clear()
+    act = t.LookupAll("alpha2")
+
+    exp.Clear()
+    exp.Append(222)
+
+    assert.equal(exp, act, CurrentMethodName())
+
+    act.Clear()
+    act = t.LookupAll("beta3")
+
+    exp.Clear()
+    exp.Append(555)
+
+    assert.equal(exp, act, CurrentMethodName())
+
+    End Sub
+    ## Explicit multiple Value mode
+    Public Sub test_007()
+
+    Var t As New clBTree()
+
+    t.SetSingleValued(false)
+
+    Var vlist() As String = ["alpha", "beta", "gamma"]
+
+    For i As Integer = 0 To 9
+
+      For Each s As String In vlist
+        t.Insert(s + i.ToString())
+
+      Next
+
+    Next
+
+
+    t.AppendValue("alpha2", 111)
+    t.AppendValue("alpha2", 222)
+
+    t.AppendValue("beta3", 333)
+    t.AppendValue("beta3", 444)
+    t.AppendValue("beta3", 555)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act.Clear()
+    act = t.LookupAll("alpha2")
+
+    exp.Clear()
+    exp.Append(111)
+    exp.Append(222)
+
+    assert.equal(exp, act, CurrentMethodName())
+
+    act.Clear()
+    act = t.LookupAll("beta3")
+
+    exp.Clear()
+    exp.Append(333)
+    exp.Append(444)
+    exp.Append(555)
+
+
+    assert.equal(exp, act, CurrentMethodName())
+
+
+
+
+
+    End Sub
+    Public Sub test_008()
+
+    Var t As New clBTree()
+
+    t.SetSingleValued(false)
+
+    Var vlist() As String = ["alpha", "beta", "gamma"]
+
+    Var index As Integer = 0
+    For i As Integer = 0 To 9
+
+      For Each s As String In vlist
+        t.Insert(s + i.ToString(), index)
+
+        index += 1
+      Next
+
+    Next
+
+
+    t.AppendValue("alpha2", 111)
+    t.AppendValue("alpha2", 222)
+
+    t.AppendValue("beta3", 333)
+    t.AppendValue("beta3", 444)
+    t.AppendValue("beta3", 555)
+
+    Var act() As Object
+    Var exp() As Object
+
+    act.Clear()
+    act = t.LookupAll("alpha2")
+
+    exp.Clear()
+    exp.Append(6) # from index
+    exp.Append(111)
+    exp.Append(222)
+
+    assert.equal(exp, act, CurrentMethodName())
+
+    act.Clear()
+    act = t.LookupAll("beta3")
+
+    exp.Clear()
+    exp.Append(10) # from index
+    exp.Append(333)
+    exp.Append(444)
+    exp.Append(555)
+
+    assert.equal(exp, act, CurrentMethodName())
+
+
+
+
+
+    End Sub
+    ## Auto delete key when last value removed. Repeat until tree is empty
+    Public Sub test_009()
+
+    Var t As New clBTree()
+
+    t.Insert("alpha", 100)
+    t.Insert("gamma", 300)
+    t.Insert("beta", 200)
+
+    t.AppendValue("beta", 210)
+    t.AppendValue("gamma", 310)
+
+    t.RemoveValue("alpha", 100)
+
+
+    Var act() As String
+    Var exp() As String
+
+    act.Clear()
+    t.Traverse(act)
+
+    exp.Clear()
+    exp.Append("beta")
+    exp.Append("gamma")
+
+    assert.equal(exp, act, "1: " + CurrentMethodName())
+
+
+    t.RemoveValue("beta", 200)
+
+    act.Clear()
+    t.Traverse(act)
+    exp.Clear()
+    exp.Append("beta")
+    exp.Append("gamma")
+
+    assert.equal(exp, act, "2: " + CurrentMethodName())
+
+    t.RemoveValue("beta", 210)
+
+    act.Clear()
+    t.Traverse(act)
+    exp.Clear()
+    exp.Append("gamma")
+
+    assert.equal(exp, act, "3: " + CurrentMethodName())
+
+    t.RemoveValue("gamma", 310)
+    t.RemoveValue("gamma", 300)
+
+    act.Clear()
+    t.Traverse(act)
+
+    exp.Clear()
+
+    assert.equal(exp, act, "4: " + CurrentMethodName())
+    End Sub
+    ## Delete non existing key 
+    Public Sub test_010()
+
+    Var t As New clBTree()
+
+    t.Insert("alpha", 100)
+    t.Insert("gamma", 300)
+    t.Insert("beta", 200)
+
+    t.AppendValue("beta", 210)
+    t.AppendValue("gamma", 310)
+
+    t.RemoveValue("alpha", 100)
+
+
+    Var act() As String
+    Var exp() As String
+
+    act.Clear()
+    t.Traverse(act)
+
+    exp.Clear()
+    exp.Append("beta")
+    exp.Append("gamma")
+
+    assert.equal(exp, act, "1: " + CurrentMethodName())
+
+
+    t.RemoveValue("beta", 230) # non existing
+
+    act.Clear()
+    t.Traverse(act)
+    exp.Clear()
+    exp.Append("beta")
+    exp.Append("gamma")
+
+    assert.equal(exp, act, "2: " + CurrentMethodName())
+
+    t.RemoveValue("beta", 250) # non existing
+
+    act.Clear()
+    t.Traverse(act)
+    exp.Clear()
+    exp.Append("beta")
+    exp.Append("gamma")
+
+    assert.equal(exp, act, "3: " + CurrentMethodName())
+
+    End Sub
+    ## Inserting 30 items then removing all
+    Public Sub test_011()
+
+    Var t As New clBTree()
+
+    t.SetSingleValued(True)
+
+    Var vlist() As String = ["alpha", "beta", "gamma"]
+
+    For i As Integer = 0 To 9
+
+      For Each s As String In vlist
+        t.Insert(s + i.ToString())
+
+      Next
+
+    Next
+
+
+    For Each s As String In vlist
+      For i As Integer = 0 To 9
+        t.RemoveKey(s + i.ToString())
+
+      Next
+
+    Next
+
+
+    Var act() As String
+    Var exp() As String
+
+    act.Clear()
+    t.Traverse(act)
+
+    assert.equal(exp, act, CurrentMethodName())
+
+    Var nbblock As Integer = clBTreeNode.TotalAllocated - clBTreeNode.TotalReturned
+
+    assert.equal(1, nbblock, "Block " + CurrentMethodName())
+
+
+    End Sub
+End Class
