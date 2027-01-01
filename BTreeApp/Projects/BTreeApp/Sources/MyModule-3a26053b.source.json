@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "MyModule",
+  "Id": "3a26053b-70b7-48c8-aa0f-b99cca0b3d76",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "MyModule-3a26053b.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

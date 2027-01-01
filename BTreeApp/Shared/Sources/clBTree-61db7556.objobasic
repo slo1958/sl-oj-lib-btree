@@ -1,0 +1,376 @@
+Public Class clBTree
+
+    Public Constructor(prmUniqueKey As Boolean)
+
+    Self.MinDegree = cstMinDegree
+    Self.Root = New clBTreeNode(cstMinDegree, True)
+    Self.ImposeUniqueKey = prmUniqueKey
+    Self.ImposeSingleValue = False
+
+    End Constructor
+    Public Property Root As clBTreeNode
+    Public Sub Traverse(prmOutput() As string)
+    If Self.Root <> Nothing Then
+      Self.Root.Traverse(prmOutput)
+
+    End If
+    End Sub
+    Private Sub SplitChild(prmParent As clBTreeNode, prmIndex As Integer, prmFullChild As clBTreeNode)
+    Var t As Integer = Self.MinDegree
+    Var newChild As New clBTreeNode(t, prmFullChild.IsLeaf)
+
+    # Move the last (t - 1) keys from fullChild to newChild
+    For j As Integer = 0 To t - 2
+      newChild.KeyEntries.Append(prmFullChild.KeyEntries[t])
+      prmFullChild.KeyEntries.RemoveAt(t)
+    Next
+
+    # Move the last t children if not a leaf
+    If Not prmFullChild.IsLeaf Then
+      For j As Integer = 0 To t - 1
+        newChild.Children.Append(prmFullChild.Children[t])
+        prmFullChild.Children.RemoveAt(t)
+      Next
+    End If
+
+    # Extract median key to push up to parent
+    Var medianKey As clBTreeNodeEntry = prmFullChild.KeyEntries[t - 1]
+    prmFullChild.KeyEntries.RemoveAt(t - 1)
+
+    # Link newChild and medianKey into parent
+    prmParent.Children.Insert(prmIndex + 1, newChild)
+    prmParent.KeyEntries.Insert(prmIndex, medianKey)
+
+    Return
+
+    End Sub
+    Private Sub InsertNonFull(prmNode As clBTreeNode, prmEntry As clBTreeNodeEntry)
+    Var i As Integer = prmNode.KeyCount() - 1
+    Var key As String = prmEntry.Key()
+
+    If prmNode.IsLeaf Then
+      # Find position and insert key in sorted order
+      While i >= 0 And key.IsLowerThan(prmNode.KeyEntries[i].Key())
+        i = i - 1
+      Wend
+      prmNode.KeyEntries.Insert(i + 1, prmEntry)
+    Else
+      # Find the child that will receive the new key
+      While i >= 0 And key.IsLowerThan(prmNode.KeyEntries[i].Key())
+        i = i - 1
+      Wend
+      i = i + 1
+
+      # Split child if full
+      If prmNode.Children[i].KeyCount() = 2 * Self.MinDegree - 1 Then
+        Self.SplitChild(prmNode, i, prmNode.Children[i])
+        If key.IsGreaterThan(prmNode.KeyEntries[i].Key()) Then
+          i = i + 1
+        End If
+      End If
+
+      Self.InsertNonFull(prmNode.Children[i], prmEntry)
+    End If
+
+    End Sub
+    Public Sub Dump(prmOutput() As string)
+    If Self.Root <> Nothing Then
+      #Self.TraverseNode(Self.Root, output)
+      Self.Root.Dump(prmOutput, 0)
+
+    End If
+    End Sub
+    Private Function GetPredecessor(prmNode As clBTreeNode, prmIndex As integer) As clBTreeNodeEntry
+    Var curr As clBTreeNode = prmNode.Children[prmIndex]
+    While Not curr.IsLeaf
+      curr = curr.Children[curr.Children.LastIndex]
+    Wend
+
+    Return curr.KeyEntries[curr.KeyEntries.LastIndex]
+
+    End Function
+    Private Function GetSuccessor(prmNode As clBTreeNode, prmIndex As integer) As clBTreeNodeEntry
+    Var curr As clBTreeNode = prmNode.Children[prmIndex + 1]
+    While Not curr.IsLeaf
+      curr = curr.Children[0]
+    Wend
+    Return curr.KeyEntries[0]
+
+    End Function
+    Private Sub BorrowFromPrevious(prmNode As clBTreeNode, prmIndex As integer)
+    Var child As clBTreeNode = prmNode.Children[prmIndex]
+    Var sibling As clBTreeNode = prmNode.Children[prmIndex - 1]
+
+    # Move parent's key down to the front of child
+    child.KeyEntries.Insert(0, prmNode.KeyEntries[prmIndex - 1])
+
+    # Move sibling's last child pointer over if not a leaf
+    If Not child.IsLeaf Then
+      child.Children.Insert(0, sibling.Children[sibling.Children.LastIndex])
+      sibling.Children.RemoveAt(sibling.Children.LastIndex)
+    End If
+
+    # Move sibling's last key up to parent
+    prmNode.KeyEntries[prmIndex - 1] = sibling.KeyEntries[sibling.KeyEntries.LastIndex]
+    sibling.KeyEntries.RemoveAt(sibling.KeyEntries.LastIndex)
+    End Sub
+    Private Sub BorrowFromNext(prmNode As clBTreeNode, prmIndex As integer)
+    Var child As clBTreeNode = prmNode.Children[prmIndex]
+    Var sibling As clBTreeNode = prmNode.Children[prmIndex + 1]
+
+    # Move parent's key down to the end of child
+    child.KeyEntries.Append(prmNode.KeyEntries[prmIndex])
+
+    # Move sibling's first child pointer over if not a leaf
+    If Not child.IsLeaf Then
+      child.Children.Append(sibling.Children[0])
+      sibling.Children.RemoveAt(0)
+    End If
+
+    # Move sibling's first key up to parent
+    prmNode.KeyEntries[prmIndex] = sibling.KeyEntries[0]
+    sibling.KeyEntries.RemoveAt(0)
+
+    Return
+
+
+    End Sub
+    Private Sub Merge(prmNode As clBTreeNode, prmIndex As integer)
+    Var child As clBTreeNode = prmNode.Children[prmIndex]
+    Var sibling As clBTreeNode = prmNode.Children[prmIndex + 1]
+
+    # Pull key from current node down into child
+    child.KeyEntries.Append(prmNode.KeyEntries[prmIndex])
+
+    # Copy all keys from sibling to child
+    For Each k As clBTreeNodeEntry In sibling.KeyEntries
+      child.KeyEntries.Append(k)
+    Next
+
+    # Copy all child pointers from sibling to child
+    If Not child.IsLeaf Then
+      For Each c As clBTreeNode In sibling.Children
+        child.Children.Append(c)
+      Next
+    End If
+
+    # Remove the pulled key and sibling pointer from parent
+    prmNode.KeyEntries.RemoveAt(prmIndex)
+    prmNode.Children.RemoveAt(prmIndex + 1)
+
+    End Sub
+    Private Sub Fill(prmNode As clBTreeNode, prmIndex As integer)
+    var t As Integer = Self.MinDegree
+
+    # Borrow from previous sibling if it has extra keys
+    If prmIndex <> 0 And prmNode.Children[prmIndex - 1].KeyCount() >= t Then
+      Self.BorrowFromPrevious(prmNode, prmIndex)
+
+      # Borrow from next sibling if it has extra keys
+    ElseIf prmIndex <> prmNode.KeyCount() And prmNode.Children[prmIndex + 1].KeyCount() >= t Then
+      Self.BorrowFromNext(prmNode, prmIndex)
+
+      # Merge with a sibling if neither has extra keys
+    Else
+      If prmIndex <> prmNode.KeyCount() Then
+        Self.Merge(prmNode, prmIndex)
+      Else
+        print("via -1")
+        Self.Merge(prmNode, prmIndex - 1)
+      End If
+
+    End If
+    End Sub
+    Public Property MinDegree As Integer
+    ## Remove all entries associated with the key
+    Public Sub RemoveKey(prmKey As string)
+    If Self.Root = Nothing Then Return
+
+    Self.RemoveFromNode(Self.Root, prmKey)
+
+    # If the root node becomes empty, make its first child the new root
+    If Self.Root.KeyCount() = 0 Then
+      If Self.Root.IsLeaf Then
+        Self.Root = New clBTreeNode(Self.MinDegree, True)
+      Else
+        Self.Root = Self.Root.Children[0]
+      End If
+    End If
+    End Sub
+    Private Sub RemoveFromNode(prmNode As clBTreeNode, prmKey As string)
+
+    Var idx As Integer = prmNode.FindKeyIndex(prmKey)
+
+    # Case 1: The key is present in this node
+    If idx < prmNode.KeyCount() And prmNode.KeyEntries[idx].key() = prmKey Then
+      If prmNode.IsLeaf Then
+        prmNode.KeyEntries.RemoveAt(idx)
+      Else
+        Self.RemoveFromNonLeaf(prmNode, idx)
+      End If
+    Else
+      # Case 2: The key is not in this node
+      If prmNode.IsLeaf Then
+        Return # Key does not exist in the tree
+      End If
+
+      Var isLastChild As Boolean = (idx = prmNode.KeyCount())
+
+      # Ensure the child we are about to descend into has at least MinDegree keys
+      If prmNode.Children[idx].KeyCount() < Self.MinDegree Then
+        Self.Fill(prmNode, idx)
+      End If
+
+      # If the last child was merged, it merged with the previous child
+      If isLastChild And idx > prmNode.KeyCount() Then
+        Self.RemoveFromNode(prmNode.Children[idx - 1], prmKey)
+      Else
+        Self.RemoveFromNode(prmNode.Children[idx], prmKey)
+      End If
+    End If
+    End Sub
+    Private Sub RemoveFromNonLeaf(prmNode As clBTreeNode, prmIndex As Integer)
+    Var k As String = prmNode.KeyEntries[prmIndex].Key()
+    var t As Integer = Self.MinDegree
+
+    # Case 2a: Left child has at least t keys -> replace with predecessor
+    If prmNode.Children[prmIndex].KeyCount() >= t Then
+      Var pred As clBTreeNodeEntry = Self.GetPredecessor(prmNode, prmIndex)
+      prmNode.KeyEntries[prmIndex] = pred
+      Self.RemoveFromNode(prmNode.Children[prmIndex], pred.Key())
+
+      # Case 2b: Right child has at least t keys -> replace with successor
+    ElseIf prmNode.Children[prmIndex + 1].KeyCount() >= t Then
+      Var succ As clBTreeNodeEntry = Self.GetSuccessor(prmNode, prmIndex)
+      prmNode.KeyEntries[prmIndex] = succ
+      Self.RemoveFromNode(prmNode.Children[prmIndex + 1], succ.Key())
+
+      # Case 2c: Both children have fewer than t keys -> merge them
+    Else
+      Self.Merge(prmNode, prmIndex)
+      Self.RemoveFromNode(prmNode.Children[prmIndex], k)
+
+    End If
+    End Sub
+  ## Should be 3 or more
+  Public Const cstMinDegree As Integer = 3
+    Public Sub Insert(prmKey As string, prmPayload As object)
+
+    Var existingEntry As clBTreeNodeEntry = Self.FindEntry(Self.Root, prmKey)
+
+    If existingEntry <> Nothing Then
+      If Self.ImposeUniqueKey Then
+        Var errMsg As String = "Unique index violation: Key " + prmkey + " already exists."
+        Throw New RuntimeException(errMsg)
+
+      ElseIf Self.ImposeSingleValue Then
+        existingEntry.UpdatePayload(prmPayload)
+
+      Else
+        # Append new value to the existing key's bucket
+        existingEntry.AddPayload(prmPayload)
+        Return
+      End If
+    End If
+
+
+    # Key does not exist yet: create a new bucket and insert into tree
+    Var newEntry As New clBTreeNodeEntry(prmKey, prmPayload)
+
+    Var r As clBTreeNode = Self.Root
+
+
+    # If root is full, tree grows in height
+    If r.KeyCount() = 2 * Self.MinDegree - 1 Then
+      Var s As New clBTreeNode(Self.MinDegree, False)
+      Self.Root = s
+      s.Children.Append(r)
+      Self.SplitChild(s, 0, r)
+      Self.InsertNonFull(s, newEntry)
+
+    Else
+      Self.InsertNonFull(r, newEntry)
+
+    End If
+
+    End Sub
+    Public Property ImposeUniqueKey As Boolean
+    Constructor()
+
+    Self.MinDegree = cstMinDegree
+    Self.Root = New clBTreeNode(cstMinDegree, True)
+    Self.ImposeUniqueKey = False
+    Self.ImposeSingleValue = False
+
+    End Constructor
+    Public Function ContainsKey(prmKey As string) As Boolean
+
+    Return Self.FindEntry(Self.Root, prmKey) <> Nothing
+    End Function
+    Public Function FindEntry(prmNode As clBTreeNode, prmKey As string) As clBTreeNodeEntry
+    If prmNode = Nothing Then Return Nothing
+
+    Var i As Integer = 0
+    While i < prmNode.KeyCount() And prmKey.IsGreaterThan(prmNode.KeyEntries[i].Key())
+      i = i + 1
+    Wend
+
+    If i < prmNode.KeyCount() And prmKey = prmNode.KeyEntries[i].Key() Then
+      Return prmNode.KeyEntries[i]
+
+    End If
+
+    If prmNode.IsLeaf Then Return Nothing
+
+    Return Self.FindEntry(prmNode.Children[i], prmKey)
+    End Function
+    Public Property ImposeSingleValue As Boolean
+    Public Function LookupFirst(prmKey As string) As object
+
+    Var existingEntry As clBTreeNodeEntry = Self.FindEntry(Self.Root, prmkey)
+
+    If existingEntry = Nothing Then Return Nothing
+
+    Return existingEntry.FirstPayload()
+
+    End Function
+    Public Function LookupAll(prmKey As string) As object()
+    Var existingEntry As clBTreeNodeEntry = Self.FindEntry(Self.Root, prmkey)
+
+    Var results() As Object
+
+    If existingEntry = Nothing Then Return results
+
+    Return existingEntry.AllPayloads()
+
+    End Function
+    ## Remove the key/value pair from the tree. Remove the key if all values are removed
+    Public Sub RemoveValue(prmKey As string, prmPayload As object)
+    Var existingEntry As clBTreeNodeEntry = Self.FindEntry(Self.Root, prmkey)
+
+    If existingEntry = Nothing Then Return
+
+    If existingEntry.RemovePayload(prmPayload) Then
+      # If no values remain for this key, remove the key from the B-Tree
+      If existingEntry.CountPayload() = 0 Then
+        Self.RemoveKey(prmKey)
+      End If
+    End If
+
+    Return
+
+    End Sub
+    Public Sub SetSingleValued(prmMode As Boolean)
+
+    Self.ImposeSingleValue = prmMode
+
+    End Sub
+    Public Function ContainsKeyValue(prmKey As string, prmPayload As object) As Boolean
+
+    Var temp As clBTreeNodeEntry = Self.FindEntry(Self.Root, prmKey)
+
+    If temp = Nothing Then Return False
+
+    Return temp.HasPayload(prmPayload)
+    End Function
+End Class

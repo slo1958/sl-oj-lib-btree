@@ -1,0 +1,87 @@
+Public Class clBTreeNode
+
+    Public Property KeyEntries() As clBTreeNodeEntry
+    Public Property Children() As clBTreeNode
+    Public Property IsLeaf As Boolean
+    Public Constructor(prmMinDeg As Integer, prmLeaf As Boolean)
+
+    Self.MinDegree = prmMinDeg
+    Self.IsLeaf = prmLeaf
+
+    Self.NodeID = GetUniqueID()
+
+    TotalAllocated += 1
+
+    Return
+
+    End Constructor
+    ## Returns the keys for the node and its children
+    Public Sub Traverse(prmOutput() As string)
+
+    #If node = Nothing Then Return
+
+    For i As Integer = 0 To Self.KeyCount() - 1
+      If Not Self.IsLeaf Then
+        Self.Children[i].Traverse(prmOutput)
+      End If
+      prmOutput.Append(Self.KeyEntries[i].Key())
+    Next
+
+    If Not Self.IsLeaf Then
+      Self.Children[Self.KeyCount()].Traverse(prmOutput)
+
+    End If
+
+    End Sub
+    Public Sub Dump(prmOutput() As string, depth As integer)
+    Var tmpNodeID As String = Self.NodeID.ToString()
+
+    prmOutput.Append("-".Repeat(depth * 3) + " Node " + tmpNodeID)
+
+    For i As Integer = 0 To Self.KeyCount() - 1
+      If Not Self.IsLeaf Then
+        Self.Children[i].Dump(prmOutput, depth + 1)
+      End If
+
+      prmOutput.Append(" ".Repeat(depth * 3) + Self.KeyEntries[i].Key())
+
+    Next
+
+
+    If Not Self.IsLeaf Then
+      Self.Children[Self.KeyCount()].Dump(prmOutput, depth + 1)
+
+    End If
+
+    End Sub
+    Public Shared Property LastID As integer
+    Public Shared Function GetUniqueID() As integer
+
+    LastID += 1
+    Return LastID
+
+
+    End Function
+    Public Property NodeID As integer
+    Public Function FindKeyIndex(prmKey As string) As integer
+    Var idx As Integer = 0
+
+    While idx < Self.KeyCount() And Self.KeyEntries[idx].Key().IsLowerThan(prmKey)
+      idx = idx + 1
+    Wend
+
+    Return idx
+    End Function
+    Destructor()
+
+    TotalReturned += 1
+
+    End Destructor
+    Public Shared Property TotalAllocated As integer
+    Public Shared Property TotalReturned As integer
+    Public Function KeyCount() As integer
+    Return Self.KeyEntries.Count
+
+    End Function
+    Public Property MinDegree As Integer
+End Class

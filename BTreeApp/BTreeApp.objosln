@@ -1,0 +1,20 @@
+{
+  "Version": 8,
+  "Id": "1e989453-b9f8-4882-b0b8-edc74e2b8ca0",
+  "Name": "BTreeApp",
+  "LastSavedStudioVersion": "26.12.4",
+  "ActiveProject": "BTreeApp",
+  "ApplicationProjectId": "b5b2dae3-ea0f-46c2-9445-762e6041eea3",
+  "Projects": [
+    {
+      "Id": "b5b2dae3-ea0f-46c2-9445-762e6041eea3",
+      "Path": "Projects/BTreeApp",
+      "Name": "BTreeApp",
+      "Type": "Desktop"
+    }
+  ],
+  "EmptyFolders": [
+    "sl-oj-lib-btree"
+  ],
+  "AiCustomInstructions": ""
+}

@@ -1,0 +1,76 @@
+Class Window1 Inherits Window
+
+    Public Function CreateTree() As clBTree
+    Var t As New clBTree
+
+
+    For i As Integer = 0 To 9
+      t.Insert("hello_" + i.ToString(), 1)
+      t.Insert("world_" + i.ToString(), 1)
+      t.Insert("bonjour_" + i.ToString(), 1)
+
+    Next
+
+    For i As Integer = 0 To 9
+      t.Insert("hello_" + i.ToString(), 1)
+
+    Next
+
+    Return t
+    End Function
+    Sub Button1_Pressed()
+
+    Var t As clBTree = CreateTree()
+
+    If ck_delete.Checked Then
+      RemoveKeys(t)
+    End If
+
+
+    listbox1.RemoveAllRows()
+    listbox2.RemoveAllRows()
+
+    # traverse
+    Var vt() As String
+
+    vt.Clear()
+    t.Traverse(vt)
+
+    listbox1.RemoveAllRows()
+
+    For Each s As String In vt
+      listbox1.AddRow(s)
+
+    Next
+
+
+    Var vd() As String
+
+    vd.Clear()
+    t.Dump(vd)
+
+    listbox2.RemoveAllRows()
+
+    For Each s As String In vd
+      listbox2.AddRow(s)
+
+    Next
+
+
+    End Sub
+    Public Sub RemoveKeys(t As clBTree)
+
+
+    For i As Integer = 0 To 9
+      t.RemoveKey("hello_" + i.ToString())
+      t.RemoveKey("world_" + i.ToString())
+      t.RemoveKey("bonjour_" + i.ToString())
+
+    Next
+
+    For i As Integer = 0 To 8
+      t.RemoveKey("hello_" + i.ToString())
+
+    Next
+    End Sub
+End Class

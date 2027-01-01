@@ -1,0 +1,76 @@
+Public Class clBTreeNodeEntry
+
+    Public Constructor(prmKey As string, prmPayload As object)
+    Self.mKey = prmKey
+    Self.mPayload.Append(prmPayload)
+
+
+
+    End Constructor
+    Private Property mKey As string
+    Private Property mPayload() As Object
+    Public Function Key() As string
+
+    Return Self.mKey
+
+    End Function
+    Public Sub AddPayload(prmPayload As object)
+    Self.mPayload.Append(prmPayload)
+    End Sub
+    Public Function RemovePayload(prmPayload As object) As Boolean
+
+    If Self.CountPayload() = 0 Then Return False
+
+    For i As Integer = Self.mPayload.LastIndex DownTo 0
+      If Self.mPayload[i] = prmPayload Then
+        Self.mPayload.RemoveAt(i)
+        Return True
+      End If
+    Next
+
+    Return False
+    End Function
+    Public Function CountPayload() As integer
+    Return Self.mPayload.Count
+
+    End Function
+    Public Function FirstPayload() As object
+
+    If Self.mPayload.Count = 0 Then Return Nothing
+
+    Return Self.mPayload[0]
+
+
+    End Function
+    Public Function AllPayloads() As object()
+    Var results() As Object
+
+    For Each v As Object In Self.mPayload
+      results.Append(v)
+
+    Next
+
+    Return results
+
+    End Function
+    Public Function HasPayload(prmPayload As object) As Boolean
+
+    For Each o As Object In Self.mPayload
+      If o = prmPayload Then Return True
+
+    Next
+
+    Return False
+
+    End Function
+    Public Sub UpdatePayload(prmPayload As object)
+    If Self.mPayload.Count = 0 Then
+      Self.mPayload.Append(prmPayload)
+
+    Else
+      Self.mPayload[0] = prmPayload
+
+    End If
+
+    End Sub
+End Class

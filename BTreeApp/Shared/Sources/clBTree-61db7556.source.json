@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clBTree",
+  "Id": "61db7556-b325-4a75-80f7-465fde9d8151",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-btree",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clBTree-61db7556.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

@@ -1,0 +1,22 @@
+{
+  "Version": 8,
+  "Name": "clBTreeNode",
+  "Id": "f09b1552-db57-462a-96b0-53d5415a8c02",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-btree",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clBTreeNode-f09b1552.objobasic",
+  "LayoutFile": "",
+  "Notes": [
+    {
+      "Name": "MyNote",
+      "Content": "  Public Const kMinDegree As Integer = 3 // Max keys = 2*T - 1 = 5, Min keys = T - 1 = 2\n\n - Public Keys() As Integer\n - Public Children() As clBTreeNode\n  -Public NumKeys As Integer\n  - Public IsLeaf As Boolean\n\n  Public Sub Constructor(leaf As Boolean)\n    IsLeaf = leaf\n    NumKeys = 0\n    // Pre-allocate arrays for 0-based indexing\n    ReDim Keys(2 * kMinDegree - 2)\n    ReDim Children(2 * kMinDegree - 1)\n  End Sub",
+      "IsPreviewMode": false
+    }
+  ],
+  "InspectorBehaviour": []
+}

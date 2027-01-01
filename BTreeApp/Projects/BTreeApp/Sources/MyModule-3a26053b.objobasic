@@ -1,0 +1,13 @@
+Module MyModule
+
+    Public Function IsLowerThan(Extends s As String, prmCompareTo As string) As Boolean
+
+    Return s.CompareTo(prmCompareTo) < 0
+
+    End Function
+    Public Function IsGreaterThan(Extends s As String, prmCompareTo As string) As Boolean
+
+    Return s.CompareTo(prmCompareTo) > 0
+
+    End Function
+End Module
