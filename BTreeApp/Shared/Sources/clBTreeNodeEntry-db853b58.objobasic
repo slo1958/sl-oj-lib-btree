@@ -77,4 +77,14 @@ Public Class clBTreeNodeEntry
     Self.mKey = prmKey
 
     End Constructor
+    Public Constructor(prmSourceToClone As clBTreeNodeEntry)
+
+    Self.mKey = prmSourceToClone.mKey
+
+    For Each v As Object In prmSourceToClone.mPayload
+      Self.mPayload.Append(v)
+
+    Next
+
+    End Constructor
 End Class

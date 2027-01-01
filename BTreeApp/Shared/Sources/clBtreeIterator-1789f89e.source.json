@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clBtreeIterator",
+  "Id": "1789f89e-3c66-4d36-9761-adab60a0f0f2",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-btree",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clBtreeIterator-1789f89e.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

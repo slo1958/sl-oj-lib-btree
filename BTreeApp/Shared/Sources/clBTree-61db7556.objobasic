@@ -1,4 +1,4 @@
-Public Class clBTree
+Public Class clBTree Implements Iterable
 
     Public Constructor(prmUniqueKey As Boolean)
 
@@ -433,4 +433,10 @@ Public Class clBTree
     Return
 
     End Sub
+
+      Function GetIterator() As Iterator
+
+    Return New clBtreeIterator(Self)
+
+      End Function
 End Class

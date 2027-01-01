@@ -1,0 +1,55 @@
+Public Class clBtreeIterator Implements Iterator
+
+    Public Constructor(prmSourceTree As clBTree)
+
+    Self.mTree = prmSourceTree
+
+    nodeStack.Append(Self.mTree.Root)
+    indexStack.Append(0)
+
+    Current = Nothing
+
+    End Constructor
+    Private Property mTree As clBtree
+    Private Property nodeStack() As clBTreeNode
+    Private Property indexStack() As integer
+
+      Function MoveNext() As Boolean
+
+    Self.Current = Nothing
+
+    While nodeStack.Count > 0 And Current = Nothing
+
+      Var top As Integer = nodeStack.LastIndex
+      Var currNode As clBTreeNode = nodeStack[top]
+      Var i As Integer = indexStack[top]
+
+
+      # Internal node:
+      # 1. If we just returned from Child(i) and i > 0, emit Key(i - 1) first
+      If i > 0 And i <= currNode.KeyCount() Then
+        Current = New clBTreeNodeEntry(currNode.KeyEntries[i - 1])
+
+      End If
+
+      # 2. Descend into Child(i) if more children remain, otherwise pop
+      If i <= currNode.KeyCount() Then
+        indexStack[top] = i + 1
+        If currNode.Children.Count > i And currNode.Children[i] <> Nothing Then
+          nodeStack.Append(currNode.Children[i])
+          indexStack.Append(0)
+        End If
+
+      Else
+        nodeStack.RemoveAt(top)
+        indexStack.RemoveAt(top)
+      End If
+
+    Wend
+
+    Return Current <> Nothing
+
+      End Function
+
+    Public Property Current As clBTreeNodeEntry
+End Class
