@@ -73,13 +73,6 @@ Public Class clBTree Implements Iterable
     End If
 
     End Sub
-    Public Sub Dump(prmOutput() As string)
-    If Self.Root <> Nothing Then
-      #Self.TraverseNode(Self.Root, output)
-      Self.Root.Dump(prmOutput, 0)
-
-    End If
-    End Sub
     Private Function GetPredecessor(prmNode As clBTreeNode, prmIndex As integer) As clBTreeNodeEntry
     Var curr As clBTreeNode = prmNode.Children[prmIndex]
     While Not curr.IsLeaf
@@ -434,9 +427,9 @@ Public Class clBTree Implements Iterable
 
     End Sub
 
-      Function GetIterator() As Iterator
+    Public Function GetIterator() As clBtreeIterator
 
     Return New clBtreeIterator(Self)
 
-      End Function
+    End Function
 End Class

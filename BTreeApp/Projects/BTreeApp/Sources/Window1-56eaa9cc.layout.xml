@@ -1,6 +1,6 @@
-<Window width="800" height="600" title="Window1" menuBar="MainMenuBar" platform="macos">
+<Window width="1000" height="600" title="Window1" menuBar="MainMenuBar" platform="macos">
   <Button name="Button1" x="252" y="328" width="80" height="30" text="Button" />
-  <ListBox name="ListBox1" x="32" y="16" width="300" height="280" />
-  <ListBox name="ListBox2" x="352" y="16" width="428" height="280" />
+  <ListBox name="ListBox1" x="32" y="16" width="152" height="280" />
+  <ListBox name="ListBox2" x="200" y="16" width="780" height="280" />
   <CheckBox name="ck_delete" x="32" y="326" width="120" height="32" text="Include delete" />
 </Window>

@@ -29,6 +29,8 @@ Public Class clBtreeIterator Implements Iterator
       # 1. If we just returned from Child(i) and i > 0, emit Key(i - 1) first
       If i > 0 And i <= currNode.KeyCount() Then
         Current = New clBTreeNodeEntry(currNode.KeyEntries[i - 1])
+        current.Depth = nodeStack.Count
+        Current.SourceNodeID = currNode.NodeID
 
       End If
 

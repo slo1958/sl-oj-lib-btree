@@ -33,27 +33,6 @@ Public Class clBTreeNode
     End If
 
     End Sub
-    Public Sub Dump(prmOutput() As string, depth As integer)
-    Var tmpNodeID As String = Self.NodeID.ToString()
-
-    prmOutput.Append("-".Repeat(depth * 3) + " Node " + tmpNodeID)
-
-    For i As Integer = 0 To Self.KeyCount() - 1
-      If Not Self.IsLeaf Then
-        Self.Children[i].Dump(prmOutput, depth + 1)
-      End If
-
-      prmOutput.Append(" ".Repeat(depth * 3) + Self.KeyEntries[i].Key())
-
-    Next
-
-
-    If Not Self.IsLeaf Then
-      Self.Children[Self.KeyCount()].Dump(prmOutput, depth + 1)
-
-    End If
-
-    End Sub
     Public Shared Property LastID As integer
     Public Shared Function GetUniqueID() As integer
 

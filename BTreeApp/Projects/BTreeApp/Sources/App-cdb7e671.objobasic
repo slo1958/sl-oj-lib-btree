@@ -1,38 +1,3 @@
 Class App Inherits DesktopApplication
 
-    Event Opening(args() As String)
-
-
-    Var t As New clBTree
-
-    t.SetSingleValued(True)
-
-    Var vlist() As String = ["alpha", "beta", "gamma"]
-    Var index As Integer
-
-    For i As Integer = 0 To 0
-
-      For Each s As String In vlist
-        t.Insert(s + i.ToString(), index)
-
-        index += 1
-      Next
-
-    Next
-
-
-    For Each item As Object In t
-      print(clBTreeNodeEntry(item).Key())
-
-    Next
-
-    # For Each item As clBTreeNodeEntry In t
-    # print(clBTreeNodeEntry(item).Key())
-
-    # Next
-
-    Return
-
-
-    End Event
 End Class

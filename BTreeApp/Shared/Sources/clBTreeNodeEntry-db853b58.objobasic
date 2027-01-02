@@ -87,4 +87,8 @@ Public Class clBTreeNodeEntry
     Next
 
     End Constructor
+    ## Only used by the iterator
+    Public Property Depth As integer
+    ## Only used by iterator
+    Public Property SourceNodeID As integer
 End Class

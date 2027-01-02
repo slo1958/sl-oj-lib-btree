@@ -44,17 +44,20 @@ Class Window1 Inherits Window
     Next
 
 
-    Var vd() As String
-
-    vd.Clear()
-    t.Dump(vd)
-
     listbox2.RemoveAllRows()
 
-    For Each s As String In vd
-      listbox2.AddRow(s)
+    listbox2.ColumnCount = 8
+
+    For Each item As clBTreeNodeEntry In t
+      Var row As Integer = listbox2.AddRow()
+      Var baseCol As Integer = item.Depth - 1
+
+      listbox2.SetCellText(row, baseCol, "Node " + item.SourceNodeID.ToString())
+      listbox2.SetCellText(row, baseCol + 1, item.Key())
 
     Next
+
+    Return
 
 
     End Sub
